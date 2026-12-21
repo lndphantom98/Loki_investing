@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172033">
+<title>Loki_Investing</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--panel2:#f7f9fc;--text:#182338;--muted:#68758b;--line:#e3e9f2;--accent:#4263eb;--accent2:#7c4dff;--good:#138a62;--bad:#d34b5c;--shadow:0 12px 35px #24334d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1500px;margin:auto;padding:18px 22px 50px;position:relative;z-index:1}.topbar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 8px 20px #4263eb40}.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,.mode-select{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:10px;font-weight:650}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.danger{color:var(--bad)}.btn.small{padding:6px 9px;font-size:12px}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.mode-select{max-width:190px}.switches{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}.switches label{display:flex;align-items:center;gap:5px;white-space:nowrap}.nav{display:flex;gap:6px;overflow:auto;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;box-shadow:var(--shadow)}.nav button{white-space:nowrap;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:700}.nav button.active{background:var(--accent);color:white}.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 16px;flex-wrap:wrap}.page-head h2{margin:0;font-size:21px;letter-spacing:-.4px}.page-head p{margin:3px 0 0;color:var(--muted)}.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:clamp(17px,2vw,24px);font-weight:800;margin:8px 0 2px;letter-spacing:-.6px;overflow-wrap:anywhere}.stat-note{font-size:11px;color:var(--muted)}.positive{color:var(--good)!important}.negative{color:var(--bad)!important}.two-col{grid-template-columns:1.05fr 1.4fr}.card h3{margin:0 0 13px;font-size:15px}.chart-wrap{display:flex;align-items:center;gap:18px;min-height:230px}.chart-wrap canvas{width:300px;height:196px;max-width:58%;}.legend{display:grid;gap:10px;flex:1}.legend-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.legend-row{padding:8px 9px;border:1px solid transparent;border-radius:10px;cursor:pointer;transition:.18s}.legend-row:hover{background:var(--panel2)}.legend-row.selected{background:var(--panel2);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 5px 12px rgba(15,23,42,.10)}#allocationChart{cursor:pointer;touch-action:manipulation}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:7px}.legend-name{color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:750;background:var(--panel2)}td{font-size:13px}tr:last-child td{border-bottom:0}.actions{display:flex;gap:5px;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:28px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field,select,textarea{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:9px 10px;min-width:0;width:100%;outline:none}.field:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}.toolbar .field,.toolbar select{width:auto;min-width:160px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted);font-size:11px;font-weight:700}.pill.good{background:#dff5ec;color:#08734f}.pill.warn{background:#fff2d7;color:#986400}.pill.bad{background:#ffe5e8;color:#a82c3c}.muted{color:var(--muted)}.summary-strip{display:flex;gap:18px;flex-wrap:wrap;padding:13px 15px;background:var(--panel2);border-radius:12px;margin:12px 0;font-size:12px}.summary-strip b{font-size:14px;margin-left:5px}.modal-backdrop{position:fixed;inset:0;background:#0b1426a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 25px 80px #0004}.modal h3{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-item{display:grid;gap:5px}.form-item.full{grid-column:1/-1}.form-item label{font-size:12px;font-weight:700;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:18px;bottom:18px;background:#182338;color:white;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.note{font-size:11px;color:var(--muted)}.quick-add{display:flex;gap:8px;margin-top:10px}.quick-add input{flex:1}.footer-note{margin-top:18px;color:var(--muted);font-size:11px;text-align:center}.vibe-particle{position:fixed;top:-20px;z-index:0;pointer-events:none;opacity:.24;animation:fall linear infinite;color:var(--accent2)}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}.ledger .app{max-width:none;padding:8px}.ledger .card{border-radius:8px;box-shadow:none}.ledger .nav{border-radius:8px}.ledger .stats{gap:6px}.ledger .card{padding:10px}.ledger .topbar{margin-bottom:8px}.ledger .nav{margin-bottom:8px}.dark{--bg:#111827;--panel:#1c2638;--panel2:#222f43;--text:#e8edf6;--muted:#9aa9bf;--line:#344258;--accent:#8aa4ff;--accent2:#b28cff;--shadow:0 12px 35px #0002}.vibe{--bg:#100d20;--panel:#1b1630;--panel2:#251d3e;--text:#f4efff;--muted:#b8aeca;--line:#40345d;--accent:#d16bff;--accent2:#ffb45e;--good:#55d6a4;--bad:#ff788c;--shadow:0 12px 35px #0003}.vibe .logo{background:linear-gradient(135deg,#d16bff,#ffb45e)}.vibe .nav button.active,.vibe .btn.primary{background:linear-gradient(120deg,#a94be4,#e17c65);border:0}.light{color-scheme:light}.dark,.vibe{color-scheme:dark}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}@media(max-width:650px){.app{padding:12px 10px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-value{font-size:18px}.card{padding:12px}.chart-wrap{gap:8px}.chart-wrap canvas{width:190px;height:125px;max-width:52%}.brand h1{font-size:18px}.tools{width:100%}.tools .btn{flex:1}.mode-select{flex:1;max-width:none}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}.page-head h2{font-size:19px}.switches{width:100%;justify-content:flex-end}}
+
+/* Loki_Money design language — presentation layer for Loki_Investing */
+.legend-row{min-width:0;gap:12px;padding:9px 10px;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}.legend-label-wrap{display:flex;align-items:center;min-width:0;gap:4px}.legend-name{line-height:1.3}.legend-values{display:grid;justify-items:end;gap:1px;flex:0 0 auto}.legend-percent{font-size:15px;line-height:1.2;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}.legend-amount{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.legend-row.selected{transform:translateY(-3px)!important;box-shadow:0 5px 12px rgba(15,23,42,.10)}.btn:hover,.nav button:hover,.saving-quick-item:hover,.card.interactive:hover{transform:translateY(-3px)}
+:root{--bg:#eef2f7;--panel:#fbfcfe;--panel2:#e4eaf2;--text:#0f172a;--muted:#52627a;--line:#d0d9e6;--accent:#1d4ed8;--accent2:#1e40af;--good:#15803d;--bad:#b91c1c;--shadow:0 1px 2px rgba(15,23,42,.05)}
+body{font-family:'Segoe UI',Roboto,'Helvetica Neue',system-ui,-apple-system,sans-serif;line-height:1.5}
+.app{max-width:1400px;padding:0 16px 32px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -16px 14px;padding-left:16px;padding-right:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.brand{gap:0}.brand h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.brand small{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;margin-top:4px}
+.tools{gap:6px}.btn,.mode-select{border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600}.btn.primary{background:var(--accent);border-color:var(--accent)}.btn:hover{transform:none;background-color:var(--panel2)}.btn.primary:hover{background:var(--accent2)}
+.nav{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 0 9px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 0 16px;box-shadow:none;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.nav button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;color:var(--text);opacity:.86;padding:8px 14px;font-size:13px;font-weight:600}
+.nav button.active{background:var(--accent);color:white;border-color:var(--accent);opacity:1;box-shadow:0 -1px 6px rgba(0,0,0,.12)}
+.page-head{margin:12px 0 16px}.page-head h2{font-size:22px;font-weight:700;letter-spacing:-.015em}.page-head p{font-size:13.5px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--shadow)}.card h3{font-size:15px;font-weight:700}
+.stat-label{font-size:12px;font-weight:500}.stat-value{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:0}.stat-note,.note{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;min-width:650px}th{font-size:12px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--text);background:var(--panel2);border-bottom:1px solid var(--line);padding:8px 12px}td{font-size:13.5px;padding:8px 12px;border-bottom:1px solid var(--line)}tbody tr:hover{background:var(--panel2)}
+.field,select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:7px 10px;font-size:14px}.pill{border-radius:6px}.summary-strip{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;gap:14px}.modal{border-radius:12px}.footer-note{border-top:1px solid var(--line);padding:12px 0}
+.dark{--bg:#0d1321;--panel:#141d2f;--panel2:#1c273e;--text:#eef2f7;--muted:#93a5be;--line:#26344e;--accent:#3b82f6;--accent2:#2563eb;--good:#4ade80;--bad:#f87171;--shadow:0 2px 6px rgba(0,0,0,.35);color-scheme:dark}
+.vibe{--bg:#071513;--panel:#0e221e;--panel2:#15312c;--text:#edf9f2;--muted:#91bfb2;--line:#224a42;--accent:#e5940c;--accent2:#ca7f07;--good:#34d399;--bad:#fb7185;--shadow:0 3px 12px rgba(0,0,0,.35);color-scheme:dark}
+.vibe .nav button.active,.vibe .btn.primary{background:linear-gradient(120deg,#e5940c,#ca7f07);color:#071513;border:0}
+.ledger{--bg:#eeeeea;--panel:#fafaf7;--panel2:#e5e5df;--text:#141413;--muted:#565652;--line:#cfcfc8;--accent:#1f2937;--accent2:#111827;--shadow:none;color-scheme:light}.ledger .card,.ledger .nav{border-radius:4px;box-shadow:none}.ledger .card{padding:10px}.ledger .topbar{margin-bottom:8px}
+[data-mode="fruit_apple"],.fruit_apple{--bg:#f7efef;--panel:#fdfbfb;--panel2:#efe1e1;--text:#211111;--muted:#724646;--line:#dfc1c1;--accent:#be2626;--accent2:#9f1d1d;--good:#15803d;--bad:#991b1b}
+.fruit_orange{--bg:#f7f1ea;--panel:#fdfbf8;--panel2:#efe4d7;--text:#21140b;--muted:#784f2b;--line:#dec4a8;--accent:#c84b0c;--accent2:#a73d08}
+.fruit_lemon{--bg:#f5f3e7;--panel:#fcfbf5;--panel2:#ebe6cd;--text:#211c08;--muted:#6e5f20;--line:#d6cc9e;--accent:#9a6700;--accent2:#7d5300}
+.fruit_kiwi{--bg:#edf5ef;--panel:#fafdfb;--panel2:#dfece2;--text:#0f1f14;--muted:#456b50;--line:#b7d3be;--accent:#15803d;--accent2:#166534}
+.fruit_grape{--bg:#f2eef8;--panel:#fcfbfe;--panel2:#e7dff3;--text:#1a102b;--muted:#624787;--line:#cabae2;--accent:#6d28d9;--accent2:#5b21b6}
+.fruit_blueberry{--bg:#ebf1fa;--panel:#fafcff;--panel2:#dde6f5;--text:#0f172a;--muted:#45628a;--line:#b7c9e6;--accent:#1d4ed8;--accent2:#1e40af}
+.season_spring{--bg:#f7eef3;--panel:#fdfafb;--panel2:#efdfe7;--text:#26101c;--muted:#7a4160;--line:#dab8c9;--accent:#be185d;--accent2:#9d174d}
+.season_summer{--bg:#ebf4fa;--panel:#fafdff;--panel2:#dcebf5;--text:#0c1d2b;--muted:#456b8a;--line:#b4d2e6;--accent:#0369a1;--accent2:#075985}
+.season_autumn{--bg:#f5efe6;--panel:#fcf9f4;--panel2:#ece0cf;--text:#26160a;--muted:#784f2c;--line:#d6bd9e;--accent:#a14b0c;--accent2:#833c09}
+.season_winter{--bg:#0d1826;--panel:#142437;--panel2:#1c314a;--text:#ebf6fc;--muted:#8fb4d4;--line:#274363;--accent:#38b6ec;--accent2:#149ed8;color-scheme:dark}
+.season_midautumn{--bg:#141226;--panel:#1d1a38;--panel2:#27234b;--text:#faf6e6;--muted:#b5aedb;--line:#363166;--accent:#e59a0f;--accent2:#c9830a;color-scheme:dark}
+.season_tet{--bg:#220a0d;--panel:#301014;--panel2:#42171c;--text:#fdf5e4;--muted:#dba9ad;--line:#5e2329;--accent:#e5ac12;--accent2:#ca950c;color-scheme:dark}
+@media(max-width:640px){.app{padding:0 10px 28px}.topbar{position:relative;margin:0 -10px 12px;padding:10px}.tools{width:100%}.tools .btn{flex:0 0 auto}.mode-select{max-width:none;flex:1}.nav{display:flex;flex-wrap:nowrap;padding-bottom:8px}.nav button{width:auto;flex:0 0 auto;padding:8px 12px;font-size:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.page-head h2{font-size:19px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:650px}.switches{justify-content:flex-start}}
+
+
+    :root, [data-mode="light"] {
+      color-scheme: light;
+      --bg-canvas: #eef2f7; --bg-surface: #fbfcfe; --bg-subtle: #e4eaf2; --bg-hover: #d8e1ed;
+      --border-color: #d0d9e6; --border-strong: #9fb0c7; --text-primary: #0f172a; --text-secondary: #2c3b50; --text-muted: #52627a;
+      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-text: #ffffff; --accent-soft: #dbeafe; --accent-soft-text: #1e3a8a;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); --row-py: 8px;
+    }
+    [data-mode="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0d1321; --bg-surface: #141d2f; --bg-subtle: #1c273e; --bg-hover: #25334f;
+      --border-color: #26344e; --border-strong: #3b4f74; --text-primary: #eef2f7; --text-secondary: #cbd5e1; --text-muted: #93a5be;
+      --accent: #3b82f6; --accent-hover: #2563eb; --accent-text: #ffffff; --accent-soft: rgba(59, 130, 246, 0.22); --accent-soft-text: #bfdbfe;
+      --positive: #4ade80; --positive-soft: rgba(22, 163, 74, 0.16); --warning: #fbbf24; --warning-soft: rgba(217, 119, 6, 0.18); --danger: #f87171; --danger-soft: rgba(220, 38, 38, 0.18);
+      --card-radius: 10px; --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="vibe"] {
+      color-scheme: dark;
+      --bg-canvas: #071513; --bg-surface: #0e221e; --bg-subtle: #15312c; --bg-hover: #1d4039;
+      --border-color: #224a42; --border-strong: #346b60; --text-primary: #edf9f2; --text-secondary: #c5e6d8; --text-muted: #91bfb2;
+      --accent: #e5940c; --accent-hover: #ca7f07; --accent-text: #071513; --accent-soft: rgba(229, 148, 12, 0.22); --accent-soft-text: #fde68a;
+      --positive: #34d399; --positive-soft: rgba(16, 185, 129, 0.18); --warning: #fbbf24; --warning-soft: rgba(245, 158, 11, 0.18); --danger: #fb7185; --danger-soft: rgba(244, 63, 94, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="ledger"] {
+      color-scheme: light;
+      --bg-canvas: #eeeeea; --bg-surface: #fafaf7; --bg-subtle: #e5e5df; --bg-hover: #d9d9d2;
+      --border-color: #cfcfc8; --border-strong: #9c9c94; --text-primary: #141413; --text-secondary: #2e2e2c; --text-muted: #565652;
+      --accent: #1f2937; --accent-hover: #111827; --accent-text: #ffffff; --accent-soft: #dfe3e8; --accent-soft-text: #111827;
+      --positive: #15803d; --positive-soft: #e7f5ec; --warning: #a16207; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 4px; --card-shadow: none; --row-py: 6px;
+    }
+    [data-mode="fruit_apple"] {
+      color-scheme: light;
+      --bg-canvas: #f7efef; --bg-surface: #fdfbfb; --bg-subtle: #efe1e1; --bg-hover: #e6d1d1;
+      --border-color: #dfc1c1; --border-strong: #c49494; --text-primary: #211111; --text-secondary: #4a2626; --text-muted: #724646;
+      --accent: #be2626; --accent-hover: #9f1d1d; --accent-text: #ffffff; --accent-soft: #f6dada; --accent-soft-text: #991b1b;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #991b1b; --danger-soft: #fad4d4;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(190, 38, 38, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_orange"] {
+      color-scheme: light;
+      --bg-canvas: #f7f1ea; --bg-surface: #fdfbf8; --bg-subtle: #efe4d7; --bg-hover: #e6d5c1;
+      --border-color: #dec4a8; --border-strong: #c29b74; --text-primary: #21140b; --text-secondary: #4a2c14; --text-muted: #784f2b;
+      --accent: #c84b0c; --accent-hover: #a73d08; --accent-text: #ffffff; --accent-soft: #f7dfcf; --accent-soft-text: #9a3412;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #a16207; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(200, 75, 12, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_lemon"] {
+      color-scheme: light;
+      --bg-canvas: #f5f3e7; --bg-surface: #fcfbf5; --bg-subtle: #ebe6cd; --bg-hover: #e0d9b5;
+      --border-color: #d6cc9e; --border-strong: #b0a15e; --text-primary: #211c08; --text-secondary: #42380f; --text-muted: #6e5f20;
+      --accent: #9a6700; --accent-hover: #7d5300; --accent-text: #ffffff; --accent-soft: #efe7be; --accent-soft-text: #714b00;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fde68a; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(154, 103, 0, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_kiwi"] {
+      color-scheme: light;
+      --bg-canvas: #edf5ef; --bg-surface: #fafdfb; --bg-subtle: #dfece2; --bg-hover: #cfe2d4;
+      --border-color: #b7d3be; --border-strong: #7eb08b; --text-primary: #0f1f14; --text-secondary: #1e4228; --text-muted: #456b50;
+      --accent: #15803d; --accent-hover: #166534; --accent-text: #ffffff; --accent-soft: #d5eedc; --accent-soft-text: #14532d;
+      --positive: #15803d; --positive-soft: #d5eedc; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(21, 128, 61, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_grape"] {
+      color-scheme: light;
+      --bg-canvas: #f2eef8; --bg-surface: #fcfbfe; --bg-subtle: #e7dff3; --bg-hover: #d8cce9;
+      --border-color: #cabae2; --border-strong: #a08ac7; --text-primary: #1a102b; --text-secondary: #3b245e; --text-muted: #624787;
+      --accent: #6d28d9; --accent-hover: #5b21b6; --accent-text: #ffffff; --accent-soft: #e6dcf8; --accent-soft-text: #4c1d95;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(109, 40, 217, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_blueberry"] {
+      color-scheme: light;
+      --bg-canvas: #ebf1fa; --bg-surface: #fafcff; --bg-subtle: #dde6f5; --bg-hover: #cddaf0;
+      --border-color: #b7c9e6; --border-strong: #82a0cf; --text-primary: #0f172a; --text-secondary: #1e3a5f; --text-muted: #45628a;
+      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-text: #ffffff; --accent-soft: #d7e5fb; --accent-soft-text: #1e3a8a;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(29, 78, 216, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_spring"] {
+      color-scheme: light;
+      --bg-canvas: #f7eef3; --bg-surface: #fdfafb; --bg-subtle: #efdfe7; --bg-hover: #e5ceda;
+      --border-color: #dab8c9; --border-strong: #bd88a3; --text-primary: #26101c; --text-secondary: #54223d; --text-muted: #7a4160;
+      --accent: #be185d; --accent-hover: #9d174d; --accent-text: #ffffff; --accent-soft: #f6d8e6; --accent-soft-text: #831843;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(190, 24, 93, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_summer"] {
+      color-scheme: light;
+      --bg-canvas: #ebf4fa; --bg-surface: #fafdff; --bg-subtle: #dcebf5; --bg-hover: #cce2f0;
+      --border-color: #b4d2e6; --border-strong: #79afd2; --text-primary: #0c1d2b; --text-secondary: #1b3f5c; --text-muted: #456b8a;
+      --accent: #0369a1; --accent-hover: #075985; --accent-text: #ffffff; --accent-soft: #d5eaf8; --accent-soft-text: #0c4a6e;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(3, 105, 161, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_autumn"] {
+      color-scheme: light;
+      --bg-canvas: #f5efe6; --bg-surface: #fcf9f4; --bg-subtle: #ece0cf; --bg-hover: #e1cfba;
+      --border-color: #d6bd9e; --border-strong: #b89163; --text-primary: #26160a; --text-secondary: #543318; --text-muted: #784f2c;
+      --accent: #a14b0c; --accent-hover: #833c09; --accent-text: #ffffff; --accent-soft: #f3dfc6; --accent-soft-text: #78350f;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fde68a; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(161, 75, 12, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_winter"] {
+      color-scheme: dark;
+      --bg-canvas: #0d1826; --bg-surface: #142437; --bg-subtle: #1c314a; --bg-hover: #243f5e;
+      --border-color: #274363; --border-strong: #3d628c; --text-primary: #ebf6fc; --text-secondary: #bae6fd; --text-muted: #8fb4d4;
+      --accent: #38b6ec; --accent-hover: #149ed8; --accent-text: #072238; --accent-soft: rgba(56, 182, 236, 0.2); --accent-soft-text: #bae6fd;
+      --positive: #4ade80; --positive-soft: rgba(74, 222, 128, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="season_midautumn"] {
+      color-scheme: dark;
+      --bg-canvas: #141226; --bg-surface: #1d1a38; --bg-subtle: #27234b; --bg-hover: #322d5e;
+      --border-color: #363166; --border-strong: #514a94; --text-primary: #faf6e6; --text-secondary: #f6e099; --text-muted: #b5aedb;
+      --accent: #e59a0f; --accent-hover: #c9830a; --accent-text: #141226; --accent-soft: rgba(229, 154, 15, 0.22); --accent-soft-text: #fde68a;
+      --positive: #34d399; --positive-soft: rgba(52, 211, 153, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); --row-py: 8px;
+    }
+    [data-mode="season_tet"] {
+      color-scheme: dark;
+      --bg-canvas: #220a0d; --bg-surface: #301014; --bg-subtle: #42171c; --bg-hover: #541f25;
+      --border-color: #5e2329; --border-strong: #8c373f; --text-primary: #fdf5e4; --text-secondary: #f7dc9c; --text-muted: #dba9ad;
+      --accent: #e5ac12; --accent-hover: #ca950c; --accent-text: #220a0d; --accent-soft: rgba(229, 172, 18, 0.22); --accent-soft-text: #fde68a;
+      --positive: #4ade80; --positive-soft: rgba(74, 222, 128, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #fda4af; --danger-soft: rgba(244, 63, 94, 0.2);
+      --card-radius: 10px; --card-shadow: 0 3px 14px rgba(0, 0, 0, 0.42); --row-py: 8px;
+    }
+
+
+/* Exact Loki_Money palette tokens mapped to Loki_Investing components */
+:root,[data-mode="light"]{--bg:var(--bg-canvas);--panel:var(--bg-surface);--panel2:var(--bg-subtle);--text:var(--text-primary);--muted:var(--text-muted);--line:var(--border-color);--accent2:var(--accent-hover);--good:var(--positive);--bad:var(--danger);--shadow:var(--card-shadow)}
+[data-mode="dark"],[data-mode="vibe"],[data-mode="ledger"],[data-mode^="fruit_"],[data-mode^="season_"]{--bg:var(--bg-canvas);--panel:var(--bg-surface);--panel2:var(--bg-subtle);--text:var(--text-primary);--muted:var(--text-muted);--line:var(--border-color);--accent2:var(--accent-hover);--good:var(--positive);--bad:var(--danger);--shadow:var(--card-shadow)}
+
+html,body{font-family:'Segoe UI','Roboto','Helvetica Neue',system-ui,-apple-system,BlinkMacSystemFont,sans-serif!important;background:var(--bg-canvas);color:var(--text-primary)}
+.brand h1,.page-head h2,h1,h2{font-family:'Segoe UI','Roboto','Helvetica Neue',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.015em}
+.topbar{display:block}.topbar-row-1{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}.topbar-row-1>.brand-block{flex:0 0 auto}.topbar-row-1>.topbar-right{margin-left:auto;flex:0 0 auto}.brand{flex:1;min-width:190px}.brand small{font-family:Georgia,'Times New Roman',serif;font-style:italic}.tools{justify-content:flex-end}.switches{display:flex;align-items:center;gap:8px}
+canvas#vibe-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.app{position:relative;z-index:1}
+.data-management{margin:28px 0 12px;padding:14px 16px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;box-shadow:var(--card-shadow)}
+.data-management summary{cursor:pointer;font-weight:700;color:var(--text-secondary);font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between}.data-management summary::-webkit-details-marker{display:none}.data-management summary:after{content:'＋';color:var(--text-muted);font-size:16px}.data-management[open] summary:after{content:'−'}.data-management .tools{margin-top:12px;justify-content:flex-start}.data-management .btn{font-size:12px}
+@media(max-width:640px){.app{padding:0 10px 28px}.topbar{position:relative;margin:0 -10px 12px;padding:10px}.brand{width:100%}.tools{width:100%;display:flex}.tools .mode-select{flex:1;max-width:none}.tools .btn{flex:1 1 auto}.switches{width:100%;justify-content:flex-start}.nav{display:flex;flex-wrap:nowrap;padding-bottom:8px}.nav button{width:auto;flex:0 0 auto;padding:8px 12px;font-size:12px}.data-management .tools .btn{flex:1 1 calc(50% - 8px)}}
+
+.brand-block{display:inline-flex;flex-direction:column;align-items:stretch;width:fit-content;max-width:100%;flex-shrink:0;gap:4px}.brand-group{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.brand-title{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}.brand-tag{font-size:11px;font-weight:700;padding:3px 10px;line-height:1.25;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);letter-spacing:.04em;white-space:nowrap}.brand-sub{display:flex;align-items:baseline;justify-content:space-between;gap:6px;width:100%;font-size:13px;color:var(--text-muted);white-space:nowrap;line-height:1.4;font-family:Georgia,'Times New Roman',serif;font-style:italic}.topbar-right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.toolbar-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}.toolbar-row-mode select#mode{min-width:175px;width:auto;font-size:12px;font-weight:600;padding:4px 10px}.topbar-row-2{display:flex;align-items:flex-end;padding-top:4px}nav.nav-tabs{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;width:100%;padding:0 0 9px;border-bottom:1px solid var(--border-color);scrollbar-width:thin}.nav-btn{flex:0 0 auto;background:var(--bg-subtle);border:1px solid var(--border-color);border-bottom:0;border-radius:8px 8px 0 0;color:var(--text-primary);opacity:.86;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}.nav-btn.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent);opacity:1;box-shadow:0 -1px 6px rgba(0,0,0,.12)}.btn.active-effect{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-soft-text)}
+@media(max-width:640px){.topbar-row-1{align-items:stretch;flex-direction:column}.brand-block{width:100%}.brand-group{justify-content:space-between}.topbar-right{width:100%;margin-left:0;align-items:stretch}.toolbar-row-mode{flex-wrap:nowrap;width:100%}.toolbar-row-mode select#mode{flex:1;min-width:0!important}.toolbar-row-mode button{flex:0 0 auto}.topbar-row-2{padding-top:8px}nav.nav-tabs{display:grid;grid-template-columns:1fr;gap:6px;padding-bottom:10px;overflow:visible;border-bottom:0}.nav-btn{width:100%;border:1px solid var(--border-color);border-radius:8px;padding:8px 12px;text-align:center}.nav-btn.active{border-bottom:3px solid var(--accent-hover);box-shadow:0 2px 8px rgba(0,0,0,.14)}}
+
+
+/* Compact savings account overview */
+.quick-overview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.savings-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.saving-quick-item{min-width:0;padding:10px 11px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-canvas)}.saving-quick-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.saving-quick-top>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.saving-quick-top .pill{flex:0 0 auto}.saving-quick-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.saving-quick-metrics span{min-width:0;display:flex;flex-direction:column;gap:2px}.saving-quick-metrics small{font-size:10px;color:var(--text-muted)}.saving-quick-metrics b{font-size:11px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.saving-quick-metrics span:first-child b{color:var(--accent)}
+@media(max-width:760px){.savings-quick-grid{grid-template-columns:1fr}.saving-quick-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-overview-head{align-items:flex-start;flex-direction:column}}
+.savings-quick-grid{align-items:stretch}.saving-quick-item{display:flex;flex-direction:column;gap:9px;padding:13px}.saving-quick-metrics{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:11px}.saving-quick-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--border-color)}.saving-quick-dates{font-size:11px;color:var(--text-muted);line-height:1.6}.saving-quick-actions{display:flex;gap:6px;flex-wrap:wrap}.saving-quick-item .saving-quick-metrics b{font-size:12px}.saving-quick-item .saving-quick-metrics span:first-child b{color:var(--accent)}
+@media(max-width:760px){.saving-quick-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Giao diện điều khiển: chế độ là lựa chọn chính, hiệu ứng là tùy chọn phụ */
+.topbar-right{gap:5px}
+.toolbar-row-mode{width:100%;justify-content:flex-end}
+.toolbar-row-mode select#mode{min-width:230px!important;font-size:13px;font-weight:700;padding:7px 11px}
+.toolbar-row-effects{width:100%;justify-content:flex-end}
+.toolbar-row-effects .btn{font-size:11px;padding:4px 8px;color:var(--text-muted);background:transparent;border-color:var(--border-color);font-weight:500}
+.toolbar-row-effects .btn.active-effect{background:var(--bg-subtle);color:var(--text-muted);border-color:var(--border-color)}
+@media(max-width:640px){
+ .toolbar-row-mode{width:100%}
+ .toolbar-row-mode select#mode{width:100%;min-width:0!important}
+ .toolbar-row-effects{justify-content:flex-start}
+}
+
+/* Allocation: readable horizontal comparison instead of a crowded donut chart */
+.allocation-list{display:grid;gap:15px;padding:2px 1px 4px;min-width:0}
+.allocation-item{display:grid;gap:7px;width:100%;padding:2px 0 4px;text-align:left;color:var(--text);background:transparent;border:0;border-radius:8px;min-width:0;transition:background .16s,transform .16s}
+.allocation-item:disabled{opacity:.48;cursor:default}
+.allocation-item:not(:disabled){cursor:pointer}
+.allocation-item:not(:disabled):hover{transform:translateY(-2px)}
+.allocation-item.selected{background:var(--panel2);padding:8px 10px;margin:-6px -10px;}
+.allocation-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.allocation-name{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.allocation-name .dot{flex:0 0 9px;margin:0;width:9px;height:9px}
+.allocation-percent{font-size:16px;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.3px}
+.allocation-track{display:block;height:9px;width:100%;border-radius:99px;background:var(--panel2);overflow:hidden}
+.allocation-fill{display:block;height:100%;min-width:0;border-radius:99px;transition:width .35s ease}
+.allocation-amount{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
+@media(max-width:650px){.allocation-list{gap:13px}.allocation-percent{font-size:15px}.allocation-track{height:8px}}
+/* Header controls: one balanced row, with a clear icon-only effect state */
+.topbar-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:0}
+.toolbar-row-mode{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:auto;max-width:100%;flex-wrap:nowrap}
+.toolbar-row-mode select#mode{height:38px;min-width:230px!important;padding:6px 12px;line-height:1.2}
+.effect-toggle#btn-toggle-vibe-fx{position:relative;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;display:grid;place-items:center;align-self:center;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface);color:var(--text-muted);font-size:19px;font-weight:800;line-height:1;box-shadow:none;opacity:1;transform:none}
+.effect-toggle#btn-toggle-vibe-fx:hover{transform:none;background:var(--bg-subtle);border-color:var(--accent)}
+.effect-toggle#btn-toggle-vibe-fx.active-effect{color:var(--accent);background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent)}
+.effect-toggle#btn-toggle-vibe-fx.active-effect:after{content:'';position:absolute;width:6px;height:6px;right:5px;top:5px;border-radius:50%;background:var(--good,var(--accent));box-shadow:0 0 0 2px var(--bg-surface)}
+@media(max-width:640px){
+ .topbar-right{width:100%;align-items:stretch;justify-content:center}
+ .toolbar-row-mode{width:100%;justify-content:stretch;gap:8px}
+ .toolbar-row-mode select#mode{flex:1 1 auto;width:0;min-width:0!important;height:38px}
+ .effect-toggle#btn-toggle-vibe-fx{flex:0 0 38px;width:38px;height:38px;min-width:38px}
+}
+
+/* Falling effect: slightly larger floating motifs with a soft depth shadow */
+/* Allocation: inclined, gently extruded 3D ring + tactile selection tiles */
+.allocation-dashboard{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(230px,1.1fr);align-items:center;gap:20px;min-width:0}
+.allocation-donut{width:100%;max-width:300px;margin:auto;display:grid;place-items:center;overflow:visible;filter:drop-shadow(0 13px 10px rgba(15,23,42,.12))}
+.donut-slice{stroke:rgba(255,255,255,.72);stroke-width:1.4;stroke-linejoin:round;transition:filter .2s ease,opacity .2s ease}
+.donut-slice.is-selected{filter:drop-shadow(0 8px 5px color-mix(in srgb,var(--slice-color) 55%,transparent));stroke:#fff;stroke-width:2.5}
+.allocation-legend{display:grid;gap:8px;min-width:0;align-content:center}
+.allocation-legend-row{position:relative;padding:10px 12px;border:1px solid var(--border-color);border-radius:11px;background:linear-gradient(155deg,var(--bg-surface),var(--bg-subtle));box-shadow:0 3px 0 color-mix(in srgb,var(--border-strong) 75%,transparent),0 5px 10px rgba(15,23,42,.06);transform:perspective(500px) rotateX(1deg);transform-origin:center;}
+.allocation-legend-row:not(:disabled):hover{background:linear-gradient(155deg,var(--bg-surface),var(--bg-hover));transform:perspective(500px) rotateX(1deg) translateY(-2px);box-shadow:0 5px 0 color-mix(in srgb,var(--border-strong) 65%,transparent),0 8px 14px rgba(15,23,42,.10)}
+.allocation-legend-row.selected{background:linear-gradient(150deg,var(--accent-soft),var(--bg-surface));border-color:var(--accent);transform:perspective(500px) rotateX(0deg) translateY(-4px);box-shadow:0 7px 0 color-mix(in srgb,var(--accent) 35%,var(--border-strong)),0 12px 18px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.7)}
+.allocation-legend-row:active:not(:disabled){transform:perspective(500px) rotateX(0deg) translateY(1px);box-shadow:0 1px 0 var(--border-strong),inset 0 2px 5px rgba(15,23,42,.12)}
+.allocation-legend-name{font-size:11.5px;font-weight:650}
+.allocation-legend-data b{font-size:11.5px}.allocation-legend-data small{font-size:10.5px}
+.allocation-swatch{width:11px;height:11px;flex-basis:11px;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.15)}
+.sort-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.sort-toolbar label{font-size:11px;color:var(--text-muted);font-weight:650}.sort-toolbar select{width:auto;min-width:145px;padding:6px 9px;font-size:12px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.list-head h3{margin:0}
+.cash-current{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 14px;background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:10px}.cash-current span{font-size:12px;color:var(--text-muted)}.cash-current b{font-size:19px;font-variant-numeric:tabular-nums}
+.cash-set-form{display:grid;gap:7px;padding:12px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface)}.cash-set-form>label,.cash-log-editor>h4,.cash-log-form>label{font-size:12px;font-weight:700;color:var(--text-secondary)}.cash-set-controls{display:flex;gap:8px;align-items:center}.cash-set-controls .field{max-width:300px}.cash-log-editor{margin-top:14px;padding-top:13px;border-top:1px solid var(--border-color)}.cash-log-editor h4{margin:0 0 8px}.cash-log-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cash-log-form>label{flex-basis:100%}.cash-log-form .field{max-width:260px}
+@media(max-width:650px){.allocation-dashboard{grid-template-columns:1fr;gap:10px}.allocation-donut{max-width:250px}.allocation-legend-row{padding:9px 10px}.cash-set-controls{align-items:stretch;flex-direction:column}.cash-set-controls .field,.cash-log-form .field{max-width:none;width:100%}.cash-set-controls .btn,.cash-log-form .btn{width:100%}.sort-toolbar{width:100%}.sort-toolbar select{flex:1;min-width:0}.list-head{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body class="light">
+<canvas id="vibe-canvas" aria-hidden="true"></canvas>
+<div class="app">
+<header class="topbar">
+ <div class="container">
+  <div class="topbar-row-1">
+   <div class="brand-block">
+    <div class="brand-group"><span class="brand-title">Loki_<span style="color:var(--accent)">Investing</span></span><span class="brand-tag">PHÂN HỆ · TÀI SẢN</span></div>
+    <div class="brand-sub"><span>Tu thân,</span><strong style="color:var(--accent)">Tề gia,</strong><span>Trị Quốc,</span><span>Bình Thiên Hạ</span></div>
+   </div>
+   <div class="topbar-right">
+    <div class="toolbar-actions toolbar-row-mode">
+     <select id="mode" class="mode-select" aria-label="Chế độ giao diện">
+      <optgroup label="Cơ bản"><option value="light">Chế độ Sáng rõ</option><option value="dark">Chế độ Tối dịu mắt</option><option value="vibe">Bứt phá (Loki Vibe)</option><option value="ledger">Sổ cái nhanh</option></optgroup>
+      <optgroup label="Màu sắc Trái cây"><option value="fruit_apple">Táo Đỏ (Đỏ tươi)</option><option value="fruit_orange">Cam Ngọt (Cam ấm)</option><option value="fruit_lemon">Chanh Vàng (Vàng rực)</option><option value="fruit_kiwi">Kiwi Xanh (Xanh lá)</option><option value="fruit_grape">Nho Tím (Tím mộng)</option><option value="fruit_blueberry">Việt Quất (Xanh lam)</option></optgroup>
+      <optgroup label="Theo Mùa &amp; Lễ hội"><option value="season_spring">Mùa Xuân</option><option value="season_summer">Mùa Hạ</option><option value="season_autumn">Mùa Thu</option><option value="season_winter">Mùa Đông</option><option value="season_midautumn">Trung Thu</option><option value="season_tet">Tết Nguyên Đán</option></optgroup>
+     </select>
+     <button class="btn effect-toggle active-effect" id="btn-toggle-vibe-fx" type="button" title="Hiệu ứng đang bật — nhấn để tắt" aria-label="Hiệu ứng đang bật, nhấn để tắt" aria-pressed="true">✦</button>
+    </div>
+   </div>
+  </div>
+  <div class="topbar-row-2"><nav class="nav-tabs" id="nav" aria-label="Điều hướng chính">
+   <button class="nav-btn active" data-page="overview">1. Tổng quan danh mục</button><button class="nav-btn" data-page="savings">2. Gửi tiết kiệm</button><button class="nav-btn" data-page="gold">3. Vàng</button><button class="nav-btn" data-page="market">4. ETF / Cổ phiếu / Tiền mã hóa</button><button class="nav-btn" data-page="custom">5. Tiền back up &amp; Đầu tư tùy chọn khác</button>
+  </nav></div>
+ </div>
+</header>
+<main id="main"></main>
+
+<details class="data-management"><summary>Quản lý dữ liệu · Nhập / Xuất / Dữ liệu mẫu</summary><div class="tools"><button class="btn" id="exportBtn">Xuất dữ liệu (.json)</button><button class="btn" id="importBtn">Nhập dữ liệu (.json)</button><button class="btn danger" id="clearDataBtn">Xóa dữ liệu mẫu</button><button class="btn" id="reloadSampleBtn">Nạp lại dữ liệu mẫu</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="note" style="margin-top:8px">Nên xuất tệp sao lưu trước khi xóa hoặc nạp lại dữ liệu mẫu.</div></details>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const KEY='loki_investing_data_v1', PREF='loki_investing_preferences_v1';
+const $=s=>document.querySelector(s), money=n=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(finite(n));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0}, finite=n=>Number.isFinite(Number(n))?Number(n):0, fmt=n=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(finite(n)), pct=n=>`${fmt(n)}%`, dateNow=()=>new Date().toISOString().slice(0,10);
+const dateFmt=s=>s&&!Number.isNaN(new Date(s+'T00:00:00').getTime())?new Date(s+'T00:00:00').toLocaleDateString('vi-VN'):'—', days=(a,b)=>{const x=new Date((a||'')+'T00:00:00'),y=new Date((b||'')+'T00:00:00');return Number.isNaN(x.getTime())||Number.isNaN(y.getTime())?0:Math.floor((y-x)/86400000)};
+const uid=()=>Math.random().toString(36).slice(2,10), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sampleData(){return {schema:'loki-investing',version:1,updatedAt:new Date().toISOString(),cash:18500000,cashLogs:[{id:uid(),date:'2026-12-01',amount:5000000,note:'Bổ sung từ thu nhập tháng 11'},{id:uid(),date:'2026-12-05',amount:-1500000,note:'Chi phí cơ hội đầu tư'}],savings:[
+{id:uid(),name:'Tiết kiệm linh hoạt – Vietcombank',start:'2026-09-15',term:6,unit:'month',rate:4.8,principal:50000000,maturity:'2027-03-15',endType:'Tái tục gốc',note:'Sổ mẫu kỳ hạn 6 tháng'},
+{id:uid(),name:'Tiết kiệm – BIDV',start:'2026-07-10',term:180,unit:'day',rate:4.2,principal:30000000,maturity:'2027-01-06',endType:'Tất toán',note:'Theo dõi ngày đáo hạn'},
+{id:uid(),name:'Tiết kiệm – Agribank',start:'2025-10-01',term:12,unit:'month',rate:5.1,principal:20000000,maturity:'2027-10-01',endType:'Tái tục gốc + lãi',note:'Sổ mẫu kỳ hạn 12 tháng'}],
+gold:[{id:uid(),type:'Nhẫn 9999',unit:'chỉ',date:'2026-04-12',qty:3,buy:8200000,current:9100000,fee:100000,note:'Tích lũy dài hạn',soldQty:0,soldPrice:0,soldFee:0}],
+market:[{id:uid(),kind:'ETF',symbol:'FUESSVFL',date:'2026-05-20',qty:1000,buy:18500,current:20100,fee:25000,soldQty:200,soldPrice:19500,soldFee:5000,note:'Chứng chỉ quỹ ETF mẫu'},{id:uid(),kind:'Cổ phiếu',symbol:'FPT',date:'2026-08-11',qty:100,buy:118000,current:132000,fee:30000,soldQty:0,soldPrice:0,soldFee:0,note:'Cổ phiếu mẫu'}],
+customTypes:['Trái phiếu','Góp vốn','Đất / Tài sản khác'],custom:[{id:uid(),type:'Trái phiếu',name:'Trái phiếu doanh nghiệp mẫu',date:'2026-03-01',capital:15000000,current:15700000,recovered:1000000,note:'Giá trị hiện tại chưa gồm khoản đã thu hồi'}]};}
+let data=loadData(),page='overview',savingFilter='all',editing=null;let savingSort='maturity-asc',goldSort='date-desc',marketSort='date-desc';
+function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')return normalize(x)}catch(e){}return sampleData()}
+function normalize(x){const arr=(v)=>Array.isArray(v)?v.filter(v=>v&&typeof v==='object'&&!Array.isArray(v)):[];return {schema:'loki-investing',version:1,cash:num(x.cash),cashLogs:arr(x.cashLogs),savings:arr(x.savings),gold:arr(x.gold),market:arr(x.market),customTypes:Array.isArray(x.customTypes)?x.customTypes.filter(v=>typeof v==='string'):[],custom:arr(x.custom)}}
+function save(){data.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Không thể lưu: bộ nhớ trình duyệt có thể đã đầy.')} }
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function beep(){}
+function fmtInput(v){return String(v??'')}
+function field(label,name,value='',type='text',opts=null,full=false,help=''){let control=opts?`<select name="${name}">${opts.map(o=>`<option ${String(o[0])===String(value)?'selected':''} value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input class="field" name="${name}" type="${type}" value="${esc(fmtInput(value))}" ${type==='number'?'step="any"':''} ${type==='date'?'':''}>`;return `<div class="form-item ${full?'full':''}"><label>${label}</label>${control}${help?`<small class="note">${help}</small>`:''}</div>`}
+function textarea(label,name,value='',full=true){return `<div class="form-item ${full?'full':''}"><label>${label}</label><textarea name="${name}" rows="2">${esc(value)}</textarea></div>`}
+function openModal(title,fields,record,kind){editing={kind,id:record?.id||null};$('#modalContent').innerHTML=`<h3>${title}</h3><form id="editForm"><div class="form-grid">${fields(record||{})}</div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">Hủy</button><button class="btn primary" type="submit">Lưu thông tin</button></div></form>`;$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;if(kind==='savings'){const f=$('#editForm'),m=f.elements.maturity;let manual=false;f.elements.start.addEventListener('change',()=>{if(!manual)m.value=calcMaturity(f.elements.start.value,f.elements.term.value,f.elements.unit.value)});f.elements.term.addEventListener('input',()=>{if(!manual)m.value=calcMaturity(f.elements.start.value,f.elements.term.value,f.elements.unit.value)});f.elements.unit.addEventListener('change',()=>{if(!manual)m.value=calcMaturity(f.elements.start.value,f.elements.term.value,f.elements.unit.value)});m.addEventListener('input',()=>manual=true);if(!m.value)m.value=calcMaturity(f.elements.start.value,f.elements.term.value,f.elements.unit.value)}$('#editForm').onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());Object.keys(obj).forEach(k=>{if(e.target.elements[k]?.type==='number')obj[k]=num(obj[k])});if(kind==='savings')obj.settled=obj.settled==='yes';obj.id=editing.id||uid();upsert(kind,obj);closeModal();render();save();beep();toast('Đã lưu thông tin.')}}
+function closeModal(){$('#modalBackdrop').classList.remove('open');editing=null}
+function upsert(kind,obj){const arr=data[kind],i=arr.findIndex(x=>x.id===obj.id);if(i>=0)arr[i]={...arr[i],...obj};else arr.push(obj)}
+function removeItem(kind,id){if(!confirm('Bạn có chắc muốn xóa khoản ghi này?'))return;data[kind]=data[kind].filter(x=>x.id!==id);save();render();toast('Đã xóa khoản ghi.')}
+function actionButtons(kind,id){return `<div class="actions"><button class="btn small" data-edit="${kind}:${id}">Sửa</button><button class="btn small danger" data-delete="${kind}:${id}">Xóa</button></div>`}
+function sum(a,fn){return a.reduce((s,x)=>s+finite(fn(x)),0)}
+function saveInterest(s){if(s.earlySettlement)return 0;const d=Math.max(0,days(s.start,s.maturity)),yearDays=365;return finite(s.principal)*finite(s.rate)/100*d/yearDays}
+function savingStatus(s){const left=days(dateNow(),s.maturity||dateNow());if(s.settled===true||s.settled==='yes')return 'Đã tất toán';if(left<=0)return 'Chờ xử lý đáo hạn';if(left<=30)return 'Sắp đáo hạn';return 'Đang gửi'}
+function goldCalc(g){const sold=Math.min(num(g.qty),num(g.soldQty)),remain=Math.max(0,num(g.qty)-sold),buyTotal=num(g.qty)*num(g.buy)+num(g.fee),soldTotal=sold*num(g.soldPrice)-num(g.soldFee),costSold=num(g.buy)*sold+(num(g.qty)>0?num(g.fee)*sold/num(g.qty):0),costRemain=num(g.buy)*remain+(num(g.qty)>0?num(g.fee)*remain/num(g.qty):0);return {sold,remain,buyTotal,soldTotal,realized:soldTotal-costSold,current:remain*num(g.current),unrealized:remain*num(g.current)-costRemain,costRemain}}
+function marketCalc(x){const sold=Math.min(num(x.qty),num(x.soldQty)),remain=Math.max(0,num(x.qty)-sold),buyTotal=num(x.qty)*num(x.buy)+num(x.fee),soldTotal=sold*num(x.soldPrice)-num(x.soldFee),costSold=sold*num(x.buy)+(num(x.qty)>0?num(x.fee)*sold/num(x.qty):0),costRemain=remain*num(x.buy)+(num(x.qty)>0?num(x.fee)*remain/num(x.qty):0);return {sold,remain,buyTotal,soldTotal,realized:soldTotal-costSold,current:remain*num(x.current),unrealized:remain*num(x.current)-costRemain,costRemain}}
+function customCalc(x){return {value:num(x.current),cost:Math.max(0,num(x.capital)-num(x.recovered)),realized:num(x.recovered)-num(x.capital),unrealized:num(x.current)-Math.max(0,num(x.capital)-num(x.recovered))}}
+function totals(){const savings=sum(data.savings,s=>!s.settled&&s.closedStatus!=='Đã xoay vòng'?num(s.principal):0),gold=data.gold.map(goldCalc),market=data.market.map(marketCalc),custom=data.custom.map(customCalc);const goldValue=sum(gold,x=>x.current),marketValue=sum(market,x=>x.current),customValue=sum(custom,x=>x.value),invested=sum(data.savings,s=>!s.settled&&s.closedStatus!=='Đã xoay vòng'?num(s.principal):0)+sum(gold,x=>x.costRemain)+sum(market,x=>x.costRemain)+sum(data.custom,x=>Math.max(0,num(x.capital)-num(x.recovered)));const unreal=sum(gold,x=>x.unrealized)+sum(market,x=>x.unrealized)+sum(custom,x=>x.unrealized);const realized=sum(gold,x=>x.realized)+sum(market,x=>x.realized)+sum(custom,x=>x.realized);const assetValue=savings+goldValue+marketValue+customValue;return {savings,goldValue,marketValue,customValue,invested,unreal,realized,assetValue,total:assetValue+num(data.cash),cash:num(data.cash)}}
+function stat(label,value,note='',cls=''){return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value ${cls}">${value}</div><div class="stat-note">${note}</div></div>`}
+function pageHead(title,desc,buttons=''){return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="toolbar">${buttons}</div></div>`}
+function render(){document.body.className='';document.body.dataset.mode=$('#mode').value;$('#btn-toggle-vibe-fx').classList.toggle('active-effect',effectState.enabled);$('#btn-toggle-vibe-fx').setAttribute('aria-pressed',String(effectState.enabled));$('#btn-toggle-vibe-fx').textContent=effectState.enabled?'✦':'◌';$('#btn-toggle-vibe-fx').title=effectState.enabled?'Hiệu ứng đang bật — nhấn để tắt':'Hiệu ứng đang tắt — nhấn để bật';$('#btn-toggle-vibe-fx').setAttribute('aria-label',effectState.enabled?'Hiệu ứng đang bật, nhấn để tắt':'Hiệu ứng đang tắt, nhấn để bật');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const main=$('#main');try{const pages={overview:overviewPage,savings:savingsPage,gold:goldPage,market:marketPage,custom:customPage};if(typeof pages[page]!=='function')throw new Error('Trang không tồn tại: '+page);main.innerHTML=pages[page]();bindPage();if(page==='overview')drawChart();updateParticles()}catch(err){console.error('Loki_Investing render error:',err);main.innerHTML=`<section class="card"><h2>Không thể hiển thị dữ liệu</h2><p>Một bản ghi cũ đang thiếu hoặc sai định dạng. Dữ liệu chưa bị xóa. Hãy xuất JSON sao lưu trước khi chỉnh sửa.</p><p class="note">Chi tiết lỗi: ${esc(err&&err.message||err)}</p><button class="btn primary" onclick="location.reload()">Tải lại ứng dụng</button></section>`}}
+function overviewPage(){const t=totals(),base=t.invested||0,ratio=base? t.unreal/base*100:0;const soon=data.savings.filter(s=>!s.settled&&!s.closedStatus&&days(dateNow(),s.maturity)<=30).sort((a,b)=>String(a.maturity||'9999-12-31').localeCompare(String(b.maturity||'9999-12-31')));return `${pageHead('Tổng quan danh mục','Bức tranh tài sản, hiệu quả đầu tư và dòng tiền hiện tại.')}<div class="grid stats">${stat('Tổng giá trị danh mục',money(t.total),'Bao gồm tiền mặt đang trống')}${stat('Tổng vốn đang đầu tư',money(t.invested),'Vốn còn nằm trong các khoản đầu tư')}${stat('Lãi/lỗ tạm tính',money(t.unreal),`Tỷ suất trên vốn còn lại: ${pct(ratio)}`,t.unreal>=0?'positive':'negative')}${stat('Lãi/lỗ đã chốt',money(t.realized),'Từ bán tài sản và khoản đã thu hồi',t.realized>=0?'positive':'negative')}${stat('Tiền back up',money(t.cash),'Khoản tiền dự phòng, chưa phân bổ')}</div><div class="grid two-col"><section class="card"><h3>Tỷ trọng phân bổ danh mục</h3><div class="allocation-dashboard"><div id="allocationDonut" class="allocation-donut"></div><div class="allocation-legend" id="chartLegend"></div></div></section><section class="card"><h3>Sổ tiết kiệm cần xử lý đáo hạn</h3><div class="table-wrap"><table><thead><tr><th>Sổ / Ngân hàng</th><th>Ngày đáo hạn</th><th>Còn lại</th><th>Gốc</th></tr></thead><tbody>${soon.length?soon.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${dateFmt(s.maturity)}</td><td><span class="pill warn">${days(dateNow(),s.maturity)>0?days(dateNow(),s.maturity)+' ngày':days(dateNow(),s.maturity)===0?'Đến hạn':'Quá '+Math.abs(days(dateNow(),s.maturity))+' ngày'}</span></td><td>${money(s.principal)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Chưa có sổ nào đáo hạn trong 30 ngày tới.</td></tr>'}</tbody></table></div><div class="summary-strip"><span>Tổng tiền gửi đang hiệu lực <b>${money(t.savings)}</b></span><span>Số sổ sắp đáo hạn <b>${soon.length}</b></span></div></section></div><section class="card" style="margin-top:14px"><h3>Ghi chú cách tính</h3><div class="note">Lãi/lỗ tạm tính được tính trên phần tài sản còn nắm giữ. Lãi/lỗ đã chốt được tính từ giao dịch bán và khoản thu hồi. Tổng giá trị danh mục = giá trị tiết kiệm + vàng + tài sản thị trường + tùy biến + tiền mặt. Các con số là ước tính theo dữ liệu tự nhập, không phải giá thị trường trực tuyến.</div></section>`}
+let chartSelectedIndex=-1;
+function drawChart(){
+ const legend=$('#chartLegend'),donut=$('#allocationDonut');if(!legend||!donut)return;
+ const t=totals(),vals=[t.savings,t.goldValue,t.marketValue,t.customValue,t.cash],names=['Gửi tiết kiệm','Vàng','ETF / Cổ phiếu / Tiền mã hóa','Đầu tư tùy chọn','Tiền back up'],colors=['#4778e8','#e6ad38','#20a582','#9b69d8','#91a0b5'],total=vals.reduce((a,b)=>a+b,0);
+ const valid=vals.map((v,i)=>({v,i})).filter(x=>x.v>0);if(chartSelectedIndex>=0&&vals[chartSelectedIndex]<=0)chartSelectedIndex=-1;
+ const shown=chartSelectedIndex>=0?chartSelectedIndex:-1;
+ let angle=-90,sidePaths='',topPaths='';
+ const rad=a=>a*Math.PI/180,point=(r,a)=>[120+r*Math.cos(rad(a)),120+r*Math.sin(rad(a))];
+ const darken=(hex,f=.72)=>{const n=parseInt(hex.slice(1),16),r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);return `rgb(${r},${g},${b})`};
+ valid.forEach(({v,i})=>{
+  const span=v/total*360,start=angle,end=angle+span,large=span>180?1:0,mid=rad(start+span/2),lift=shown===i?7:0,dx=Math.cos(mid)*lift,dy=Math.sin(mid)*lift;
+  if(span>=359.99){
+   sidePaths+=`<circle cx="120" cy="120" r="75" fill="none" stroke="${darken(colors[i])}" stroke-width="34"/>`;
+   topPaths+=`<circle class="donut-slice ${shown===i?'is-selected':''}" data-chart-index="${i}" cx="120" cy="120" r="75" fill="none" stroke="${colors[i]}" stroke-width="34" transform="translate(${dx.toFixed(2)} ${(dy-lift).toFixed(2)})" style="--slice-color:${colors[i]}"/>`;
+  }else{
+   const [x1,y1]=point(92,start),[x2,y2]=point(92,end),[x3,y3]=point(58,end),[x4,y4]=point(58,start);
+   const d=`M ${x1} ${y1} A 92 92 0 ${large} 1 ${x2} ${y2} L ${x3} ${y3} A 58 58 0 ${large} 0 ${x4} ${y4} Z`;
+   sidePaths+=`<path d="${d}" fill="${darken(colors[i])}" transform="translate(0 12)"/>`;
+   topPaths+=`<path class="donut-slice ${shown===i?'is-selected':''}" data-chart-index="${i}" d="${d}" fill="${colors[i]}" transform="translate(${dx.toFixed(2)} ${(dy-lift).toFixed(2)})" style="--slice-color:${colors[i]}"/>`;
+  }
+  angle=end;
+ });
+ const focus=shown>=0?vals[shown]:total,focusPct=shown>=0&&total?`${(vals[shown]/total*100).toFixed(1)}%`:'100%';
+ donut.innerHTML=`<svg viewBox="0 0 240 250" role="img" aria-label="Biểu đồ tròn nghiêng 3D nhẹ, nhấn vào từng phần để chọn"><g transform="translate(0 18) scale(1 .82)">${sidePaths}${topPaths}</g><circle cx="120" cy="117" r="47" fill="var(--panel)" stroke="var(--border-color)" stroke-width="1"/><text x="120" y="122" text-anchor="middle" class="donut-center-value">${esc(money(focus))}</text><text x="120" y="140" text-anchor="middle" class="donut-center-percent">${focusPct}</text></svg>`;
+ legend.innerHTML=names.map((name,i)=>{const share=total>0?vals[i]/total*100:0;return `<button type="button" class="allocation-legend-row ${shown===i?'selected':''}" data-chart-index="${i}" aria-pressed="${shown===i}" ${vals[i]<=0?'disabled':''}><span class="allocation-legend-main"><i class="allocation-swatch" style="--swatch:${colors[i]}"></i><span class="allocation-legend-name">${name}</span></span><span class="allocation-legend-data"><b>${money(vals[i])}</b><small>${share.toFixed(1)}%</small></span></button>`}).join('');
+ const select=i=>{if(vals[i]<=0)return;chartSelectedIndex=chartSelectedIndex===i?-1:i;drawChart()};
+ legend.querySelectorAll('[data-chart-index]').forEach(el=>el.onclick=()=>select(Number(el.dataset.chartIndex)));
+ donut.querySelectorAll('[data-chart-index]').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>select(Number(el.dataset.chartIndex))});
+}
+function savingsPage(){
+ const arr=data.savings.filter(s=>savingFilter==='all'||(savingFilter==='active'&&savingStatus(s)==='Đang gửi')||(savingFilter==='soon'&&['Sắp đáo hạn','Chờ xử lý đáo hạn'].includes(savingStatus(s)))||(savingFilter==='settled'&&(s.settled||s.closedStatus==='Đã xoay vòng'))).sort((a,b)=>{const [k,d]=savingSort.split('-');return String(a[k]||'').localeCompare(String(b[k]||''))*(d==='desc'?-1:1)});
+ const active=data.savings.filter(s=>!s.settled&&!s.closedStatus),total=sum(active,s=>s.principal),interest=sum(active,saveInterest);
+ return `${pageHead('Gửi tiết kiệm','Theo dõi kỳ hạn, lãi dự kiến và lịch đáo hạn.','<button class="btn primary" id="addSaving">+ Thêm sổ tiết kiệm</button>')}
+ <div class="summary-strip"><span>Tổng gốc đang gửi <b>${money(total)}</b></span><span>Lãi dự kiến theo kỳ <b>${money(interest)}</b></span><span>Tổng gốc + lãi <b>${money(total+interest)}</b></span><span>Số sổ đang hiệu lực <b>${active.length}</b></span></div>
+ <div class="toolbar sort-toolbar" style="margin:0 0 12px"><label for="savingFilter">Lọc</label><select id="savingFilter" style="width:auto"><option value="all">Tất cả trạng thái</option><option value="active">Đang gửi</option><option value="soon">Sắp / Đến hạn</option><option value="settled">Đã tất toán / Xoay vòng</option></select><label for="savingSort">Sắp xếp</label><select id="savingSort" style="width:auto"><option value="maturity-asc">Ngày nhận tiền · gần nhất</option><option value="maturity-desc">Ngày nhận tiền · xa nhất</option><option value="start-desc">Ngày gửi · mới nhất</option><option value="start-asc">Ngày gửi · cũ nhất</option></select></div>
+ <section class="card savings-quick-overview" style="margin:0;padding:12px 14px"><div class="quick-overview-head"><h3 style="margin:0;font-size:14px">Danh sách sổ tiết kiệm</h3><span class="note">Thông tin kỳ hạn · Lãi suất · Gốc · Lãi · Trạng thái · Thao tác</span></div>
+ <div class="savings-quick-grid">${arr.length?arr.map(s=>{const st=s.closedStatus||savingStatus(s),left=days(dateNow(),s.maturity),elapsed=Math.max(0,days(s.start,dateNow())),interestNow=saveInterest(s),isClosed=!!(s.settled||s.closedStatus),settlementText=s.earlySettlement?'Tất toán trước hạn · Không tính lãi':s.closedStatus==='Đã tất toán'?'Đã tất toán khi đến hạn':s.closedStatus==='Đã xoay vòng'?'Đã chuyển sang kỳ mới':'';return `<div class="saving-quick-item">
+ <div class="saving-quick-top"><b title="${esc(s.name)}">${esc(s.name)}</b><span class="pill ${st==='Đang gửi'?'good':['Sắp đáo hạn','Chờ xử lý đáo hạn'].includes(st)?'warn':'bad'}">${st}</span></div>
+ <div class="saving-quick-metrics">
+ <span><small>Lãi suất${s.earlySettlement?' thực nhận':''}</small><b>${pct(s.rate)}/năm</b></span>
+ <span><small>Tiền gốc</small><b>${money(s.principal)}</b></span>
+ <span><small>${isClosed?'Lãi được hưởng':'Lãi dự kiến'}</small><b class="${interestNow?'positive':''}">${money(interestNow)}</b></span>
+ <span><small>${isClosed?'Số tiền tất toán':'Gốc + lãi dự kiến'}</small><b>${money(isClosed?(s.settlementAmount??s.finalPrincipal??s.principal):num(s.principal)+interestNow)}</b></span>
+ <span><small>Ngày bắt đầu</small><b>${dateFmt(s.start)}</b></span>
+ <span><small>Ngày đáo hạn</small><b>${dateFmt(s.maturity)}</b></span>
+ <span><small>Kỳ hạn</small><b>${s.term} ${s.unit==='day'?'ngày':'tháng'}</b></span>
+ <span><small>Đã gửi / còn lại</small><b>${elapsed} / ${left} ngày</b></span>
+ </div>
+ <div class="saving-quick-bottom"><div class="saving-quick-dates">${esc(s.note||'')}${s.lastRolloverPrincipal?`<br>Vốn xoay vòng gần nhất: <b>${money(s.lastRolloverPrincipal)}</b>`:''}${settlementText?`<br>${settlementText}`:''}</div><div class="saving-quick-actions">${actionButtons('savings',s.id)}${!isClosed?(left<=0?`<button class="btn small" data-saving-due="${s.id}">Xử lý đáo hạn</button>`:`<button class="btn small" data-saving-cancel="${s.id}">Tất toán trước hạn</button>`):''}</div></div>
+ </div>`}).join(''):'<div class="empty">Chưa có sổ tiết kiệm phù hợp.</div>'}</div></section>`
+}
+
+function goldPage(){
+ const rows=data.gold.map(g=>({g,c:goldCalc(g)})).sort((a,b)=>{const [k,d]=goldSort.split('-');return String(a.g[k]||'').localeCompare(String(b.g[k]||''))*(d==='desc'?-1:1)});
+ const value=sum(rows,x=>x.c.current),cost=sum(rows,x=>x.c.costRemain),unreal=sum(rows,x=>x.c.unrealized),realized=sum(rows,x=>x.c.realized);
+ return `${pageHead('Vàng','Theo dõi lượng vàng đang nắm giữ, giá vốn và lãi/lỗ.','<button class="btn primary" id="addGold">+ Thêm khoản vàng</button>')}
+ <div class="grid stats">
+ ${stat('Giá trị vàng hiện tại',money(value),'Theo giá hiện tại bạn nhập')}
+ ${stat('Giá vốn còn lại',money(cost),'Phần vàng chưa bán')}
+ ${stat('Lãi/lỗ tạm tính',money(unreal),'Trên lượng vàng còn giữ',unreal>=0?'positive':'negative')}
+ ${stat('Lãi/lỗ đã chốt',money(realized),'Từ lượng vàng đã bán',realized>=0?'positive':'negative')}
+ ${stat('Số khoản vàng',fmt(data.gold.length),'Các khoản đang theo dõi')}
+ </div>
+ <section class="card"><div class="list-head"><h3>Danh sách vàng</h3><div class="sort-toolbar"><label for="goldSort">Sắp xếp theo ngày</label><select id="goldSort"><option value="date-desc">Ngày mua · mới nhất</option><option value="date-asc">Ngày mua · cũ nhất</option><option value="soldDate-desc">Ngày bán/nhận · mới nhất</option><option value="soldDate-asc">Ngày bán/nhận · cũ nhất</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Loại vàng</th><th>Ngày mua</th><th>Ngày bán / nhận tiền</th><th>Số lượng</th><th>Giá mua / đơn vị</th><th>Giá hiện tại / đơn vị</th><th>Giá trị còn giữ</th><th>Lãi/lỗ tạm tính</th><th>Đã bán</th><th>Thao tác</th></tr></thead><tbody>
+ ${rows.length?rows.map(({g,c})=>`<tr><td><b>${esc(g.type||'Vàng')}</b><div class="note">${esc(g.note||'')}</div></td><td>${dateFmt(g.date)}</td><td>${dateFmt(g.soldDate)}</td><td>${fmt(c.remain)} ${esc(g.unit||'chỉ')}</td><td>${money(g.buy)}</td><td>${money(g.current)}</td><td>${money(c.current)}</td><td class="${c.unrealized>=0?'positive':'negative'}">${money(c.unrealized)}</td><td>${fmt(c.sold)} ${esc(g.unit||'chỉ')}</td><td>${actionButtons('gold',g.id)}</td></tr>`).join(''):'<tr><td colspan="10" class="empty">Chưa có khoản vàng nào. Chọn “Thêm khoản vàng” để bắt đầu.</td></tr>'}
+ </tbody></table></div></section>`;
+}
+function marketPage(){
+ const rows=data.market.map(x=>({x,c:marketCalc(x)})).sort((a,b)=>{const [k,d]=marketSort.split('-');return String(a.x[k]||'').localeCompare(String(b.x[k]||''))*(d==='desc'?-1:1)});
+ const value=sum(rows,z=>z.c.current),cost=sum(rows,z=>z.c.costRemain),unreal=sum(rows,z=>z.c.unrealized),realized=sum(rows,z=>z.c.realized);
+ const kinds=['ETF','Cổ phiếu','Tiền mã hóa'];
+ return `${pageHead('ETF / Cổ phiếu / Tiền mã hóa','Theo dõi từng tài sản, giao dịch đã bán và hiệu quả đầu tư.','<button class="btn primary" id="addMarket">+ Thêm tài sản</button>')}
+ <div class="grid stats">
+ ${stat('Giá trị hiện tại',money(value),'Tổng giá trị các tài sản còn giữ')}
+ ${stat('Giá vốn còn lại',money(cost),'Sau khi phân bổ phí mua')}
+ ${stat('Lãi/lỗ tạm tính',money(unreal),'Trên tài sản còn nắm giữ',unreal>=0?'positive':'negative')}
+ ${stat('Lãi/lỗ đã chốt',money(realized),'Từ phần tài sản đã bán',realized>=0?'positive':'negative')}
+ ${stat('Số tài sản',fmt(data.market.length),'ETF, cổ phiếu và tiền mã hóa')}
+ </div>
+ <div class="summary-strip">${kinds.map(k=>`<span>${k}<b>${data.market.filter(x=>x.kind===k).length}</b></span>`).join('')}</div>
+ <section class="card"><div class="list-head"><h3>Danh sách tài sản</h3><div class="sort-toolbar"><label for="marketSort">Sắp xếp theo ngày</label><select id="marketSort"><option value="date-desc">Ngày mua · mới nhất</option><option value="date-asc">Ngày mua · cũ nhất</option><option value="soldDate-desc">Ngày bán/nhận · mới nhất</option><option value="soldDate-asc">Ngày bán/nhận · cũ nhất</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Phân loại</th><th>Mã / Tên</th><th>Ngày mua</th><th>Ngày bán / nhận tiền</th><th>Số lượng còn</th><th>Giá mua</th><th>Giá hiện tại</th><th>Giá trị còn giữ</th><th>Lãi/lỗ tạm tính</th><th>Thao tác</th></tr></thead><tbody>
+ ${rows.length?rows.map(({x,c})=>`<tr><td><span class="pill">${esc(x.kind||'Khác')}</span></td><td><b>${esc(x.symbol||'Chưa đặt tên')}</b><div class="note">${esc(x.note||'')}</div></td><td>${dateFmt(x.date)}</td><td>${dateFmt(x.soldDate)}</td><td>${fmt(c.remain)}</td><td>${money(x.buy)}</td><td>${money(x.current)}</td><td>${money(c.current)}</td><td class="${c.unrealized>=0?'positive':'negative'}">${money(c.unrealized)}</td><td>${actionButtons('market',x.id)}</td></tr>`).join(''):'<tr><td colspan="10" class="empty">Chưa có tài sản nào. Chọn “Thêm tài sản” để bắt đầu.</td></tr>'}
+ </tbody></table></div></section>`;
+}
+function customPage(){
+ const rows=data.custom.map(x=>({x,c:customCalc(x)}));
+ const value=sum(rows,z=>z.c.value),cost=sum(rows,z=>z.c.cost),unreal=sum(rows,z=>z.c.unrealized),realized=sum(rows,z=>z.c.realized);
+ return `${pageHead('Tiền back up & Đầu tư tùy chọn khác','Quản lý tiền dự phòng và các khoản đầu tư ngoài nhóm vàng, ETF, cổ phiếu.','<button class="btn primary" id="addCustom">+ Thêm khoản đầu tư</button>')}
+ <div class="grid stats">
+ ${stat('Tiền back up',money(data.cash),'Số dư tiền dự phòng hiện tại')}
+ ${stat('Giá trị đầu tư tùy chọn',money(value),'Theo giá trị hiện tại bạn nhập')}
+ ${stat('Vốn còn lại',money(cost),'Vốn sau khi trừ khoản đã thu hồi')}
+ ${stat('Lãi/lỗ tạm tính',money(unreal),'Trên phần vốn còn lại',unreal>=0?'positive':'negative')}
+ ${stat('Lãi/lỗ đã chốt',money(realized),'Khoản thu hồi so với vốn ban đầu',realized>=0?'positive':'negative')}
+ </div>
+ <section class="card cash-editor" style="margin-bottom:14px"><h3>Tiền back up · nhập và chỉnh sửa số dư</h3><div class="cash-current"><span>Số dư hiện tại</span><b>${money(data.cash)}</b></div><form id="cashSetForm" class="cash-set-form"><label for="cashBalanceInput">Số dư muốn đặt (₫)</label><div class="cash-set-controls"><input class="field" id="cashBalanceInput" name="balance" type="number" min="0" step="any" value="${num(data.cash)}" required><button class="btn primary" type="submit">Lưu số dư này</button></div><small class="note">Dùng ô này khi muốn sửa trực tiếp tổng tiền backup. Nếu muốn ghi nhận từng lần nạp/rút và lưu lịch sử, dùng phần bên dưới.</small></form><div class="cash-log-editor"><h4>Ghi nhận nạp / rút tiền</h4><form id="cashForm" class="cash-log-form"><label for="cashAmount">Số tiền nạp hoặc rút (₫)</label><input class="field" id="cashAmount" name="amount" type="number" step="any" placeholder="Ví dụ: 5000000 nạp · -1000000 rút" required><input class="field" id="cashNote" style="max-width:300px" placeholder="Ghi chú (không bắt buộc)"><button class="btn" type="submit">Ghi giao dịch</button></form></div>
+ ${data.cashLogs.length?`<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Ngày</th><th>Số tiền thay đổi</th><th>Ghi chú</th></tr></thead><tbody>${data.cashLogs.slice().reverse().map(x=>`<tr><td>${dateFmt(x.date)}</td><td class="${num(x.amount)>=0?'positive':'negative'}">${money(x.amount)}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Chưa có lịch sử điều chỉnh tiền back up.</p>'}
+ </section>
+ <section class="card"><div class="quick-overview-head"><h3 style="margin:0">Danh sách đầu tư tùy chọn khác</h3><div class="toolbar"><input class="field" id="newType" style="width:190px" placeholder="Tên loại đầu tư mới"><button class="btn" id="addType">+ Thêm loại</button></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Loại</th><th>Tên khoản</th><th>Ngày vào</th><th>Vốn ban đầu</th><th>Đã thu hồi</th><th>Vốn còn lại</th><th>Giá trị hiện tại</th><th>Lãi/lỗ tạm tính</th><th>Thao tác</th></tr></thead><tbody>
+ ${rows.length?rows.map(({x,c})=>`<tr><td><span class="pill">${esc(x.type||'Khác')}</span></td><td><b>${esc(x.name||'Chưa đặt tên')}</b><div class="note">${esc(x.note||'')}</div></td><td>${dateFmt(x.date)}</td><td>${money(x.capital)}</td><td>${money(x.recovered)}</td><td>${money(c.cost)}</td><td>${money(c.value)}</td><td class="${c.unrealized>=0?'positive':'negative'}">${money(c.unrealized)}</td><td>${actionButtons('custom',x.id)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">Chưa có khoản đầu tư tùy chọn nào.</td></tr>'}
+ </tbody></table></div></section>`;
+}
+
+function bindPage(){const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};on('#addSaving',()=>openModal('Thêm / sửa sổ tiết kiệm',r=>savingFields(r),'','savings'));on('#addGold',()=>openModal('Thêm / sửa khoản vàng',r=>goldFields(r),'','gold'));on('#addMarket',()=>openModal('Thêm / sửa tài sản',r=>marketFields(r),'','market'));on('#addCustom',()=>openModal('Thêm / sửa khoản đầu tư tùy chọn khác',r=>customFields(r),'','custom'));
+const sf=$('#savingFilter');if(sf){sf.value=savingFilter;sf.onchange=()=>{savingFilter=sf.value;render()}}const ss=$('#savingSort');if(ss){ss.value=savingSort;ss.onchange=()=>{savingSort=ss.value;render()}}const gs=$('#goldSort');if(gs){gs.value=goldSort;gs.onchange=()=>{goldSort=gs.value;render()}}const ms=$('#marketSort');if(ms){ms.value=marketSort;ms.onchange=()=>{marketSort=ms.value;render()}}
+const csf=$('#cashSetForm');if(csf)csf.onsubmit=e=>{e.preventDefault();const balance=Math.max(0,num(new FormData(csf).get('balance'))),delta=balance-num(data.cash);if(delta){data.cash=balance;data.cashLogs.push({id:uid(),date:dateNow(),amount:delta,note:'Điều chỉnh trực tiếp số dư'});save();render();toast('Đã lưu số dư tiền back up.')}};const cf=$('#cashForm');if(cf)cf.onsubmit=e=>{e.preventDefault();const amount=num(new FormData(cf).get('amount'));if(!amount)return;const nextCash=Math.max(0,data.cash+amount),actual=nextCash-data.cash;if(!actual)return;data.cash=nextCash;data.cashLogs.push({id:uid(),date:dateNow(),amount:actual,note:$('#cashNote').value|| (actual>0?'Nạp tiền':'Rút tiền')});save();render();beep();toast('Đã ghi nhận giao dịch tiền back up.')};
+on('#addType',()=>{const v=$('#newType').value.trim();if(!v)return;if(!data.customTypes.includes(v))data.customTypes.push(v);save();render();toast('Đã thêm loại đầu tư tùy chọn khác.')});
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.edit.split(':');const r=data[k].find(x=>x.id===id);const titles={savings:'Sửa sổ tiết kiệm',gold:'Sửa khoản vàng',market:'Sửa tài sản',custom:'Sửa khoản đầu tư tùy chọn khác'};const forms={savings:savingFields,gold:goldFields,market:marketFields,custom:customFields};openModal(titles[k],forms[k],r,k)});
+document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.delete.split(':');removeItem(k,id)});
+document.querySelectorAll('[data-saving-due]').forEach(b=>b.onclick=()=>{const s=data.savings.find(x=>x.id===b.dataset.savingDue);if(s)openMaturityModal(s)});
+document.querySelectorAll('[data-saving-cancel]').forEach(b=>b.onclick=()=>{const s=data.savings.find(x=>x.id===b.dataset.savingCancel);if(s&&confirm('Tất toán trước hạn sẽ không được hưởng lãi suất. Hệ thống sẽ đưa lãi suất và lãi thực nhận về 0, chỉ ghi nhận tiền gốc '+money(s.principal)+'. Bạn xác nhận?')){s.originalRate=s.originalRate??num(s.rate);s.rate=0;s.earlySettlement=true;s.settled=true;s.closedStatus='Đã tất toán trước hạn';s.settledAt=dateNow();s.finalPrincipal=num(s.principal);s.settlementAmount=num(s.principal);s.settlementInterest=0;s.lastRolloverPrincipal=num(s.lastRolloverPrincipal||s.principal);save();render();toast('Đã tất toán trước hạn: chỉ nhận lại tiền gốc, không tính lãi.')}});
+const due=data.savings.find(x=>!x.settled&&!x.closedStatus&&days(dateNow(),x.maturity)<=0);if(due&&page==='savings'&&!$('#modalBackdrop').classList.contains('open'))openMaturityModal(due);
+}
+function openMaturityModal(s){
+ const interest=saveInterest(s),defaultRollover=s.endType==='Tái tục gốc + lãi'?'principal_interest':'principal';
+ $('#modalContent').innerHTML=`<h3>Sổ tiết kiệm đã đến hạn</h3><p><b>${esc(s.name)}</b> đã đến ngày đáo hạn ${dateFmt(s.maturity)}.</p><div class="summary-strip"><span>Vốn gốc <b>${money(s.principal)}</b></span><span>Lãi dự kiến <b>${money(interest)}</b></span><span>Gốc + lãi <b>${money(num(s.principal)+interest)}</b></span></div><form id="maturityForm"><div class="form-item"><label>Bạn muốn xử lý sổ này như thế nào?</label><select name="action" id="maturityAction"><option value="settle">Đã tất toán</option><option value="rollover">Đã xoay vòng sang kỳ hạn mới</option></select></div><div id="rolloverFields" class="form-grid" style="margin-top:12px;display:none">${field('Vốn chuyển sang kỳ mới (₫)','rollPrincipal',defaultRollover==='principal_interest'?num(s.principal)+interest:num(s.principal),'number',null,true,'Có thể chỉnh theo số tiền thực tế ngân hàng tái tục.')}${field('Kỳ hạn mới','newTerm',s.term||6,'number')}${field('Đơn vị kỳ hạn','newUnit',s.unit||'month','',[['month','Tháng'],['day','Ngày']])}${field('Lãi suất mới (%/năm)','newRate',s.rate,'number')}${field('Ngày bắt đầu kỳ mới','newStart',s.maturity,'date')}${field('Ngày đáo hạn kỳ mới','newMaturity',calcMaturity(s.maturity,s.term||6,s.unit||'month'),'date')}${field('Cách xử lý khi đến hạn tiếp theo','newEndType',s.endType||'Tất toán','',[['Tất toán','Tất toán'],['Tái tục gốc','Tái tục gốc'],['Tái tục gốc + lãi','Tái tục gốc + lãi']])}</div><div class="modal-actions"><button type="button" class="btn" id="deferMaturity">Để sau</button><button type="submit" class="btn primary">Xác nhận</button></div></form>`;
+ $('#modalBackdrop').classList.add('open');$('#deferMaturity').onclick=closeModal;
+ const f=$('#maturityForm'),act=f.elements.action,rf=$('#rolloverFields');act.onchange=()=>rf.style.display=act.value==='rollover'?'grid':'none';act.dispatchEvent(new Event('change'));
+ const upd=()=>{if(f.elements.newStart.value&&f.elements.newTerm.value)f.elements.newMaturity.value=calcMaturity(f.elements.newStart.value,f.elements.newTerm.value,f.elements.newUnit.value)};
+ f.elements.newStart.onchange=upd;f.elements.newTerm.oninput=upd;f.elements.newUnit.onchange=upd;
+ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f).entries());if(v.action==='settle'){s.settled=true;s.closedStatus='Đã tất toán';s.settledAt=dateNow();s.finalPrincipal=num(s.principal);s.settlementInterest=interest;s.settlementAmount=num(s.principal)+interest;s.earlySettlement=false;s.lastRolloverPrincipal=num(s.lastRolloverPrincipal||s.principal);}
+ else{const principal=Math.max(0,num(v.rollPrincipal));if(!principal){toast('Vốn xoay vòng phải lớn hơn 0.');return}const snap={date:dateNow(),maturity:s.maturity,principal:num(s.principal),interest,rolledPrincipal:principal,rate:num(s.rate),term:num(s.term),unit:s.unit};s.rolloverHistory=Array.isArray(s.rolloverHistory)?s.rolloverHistory:[];s.rolloverHistory.push(snap);s.lastRolloverPrincipal=principal;s.closedStatus='Đã xoay vòng';s.settled=true;s.settledAt=dateNow();s.finalPrincipal=principal;
+ const child={id:uid(),name:s.name,start:v.newStart||s.maturity,term:num(v.newTerm),unit:v.newUnit,rate:num(v.newRate),principal,maturity:v.newMaturity||calcMaturity(v.newStart||s.maturity,v.newTerm,v.newUnit),endType:v.newEndType,note:`Xoay vòng từ kỳ trước · Vốn xoay vòng gần nhất: ${money(principal)}`,originId:s.originId||s.id,previousCycleId:s.id,cycleNo:num(s.cycleNo||1)+1,lastRolloverPrincipal:principal,rolloverHistory:[...(s.rolloverHistory||[]),snap]};data.savings.push(child)}
+ closeModal();save();render();toast(v.action==='settle'?'Đã ghi nhận tất toán sổ.':'Đã tạo kỳ hạn xoay vòng mới; vốn xoay vòng được lưu lại.');};
+}
+function savingFields(r){return field('Tên sổ / Ngân hàng','name',r.name)+field('Ngày gửi','start',r.start||dateNow(),'date')+field('Kỳ hạn','term',r.term??6,'number')+field('Đơn vị kỳ hạn','unit',r.unit||'month','', [['month','Tháng'],['day','Ngày']])+field('Lãi suất (%/năm)','rate',r.rate??4.5,'number')+field('Số tiền gốc (₫)','principal',r.principal??0,'number')+field('Ngày đáo hạn','maturity',r.maturity||'','date',null,false,'Có thể tự nhập hoặc sửa ngày đáo hạn.')+field('Hình thức cuối kỳ','endType',r.endType||'Tất toán','',[['Tái tục gốc','Tái tục gốc'],['Tái tục gốc + lãi','Tái tục gốc + lãi'],['Tất toán','Tất toán']])+field('Đã tất toán?','settled',r.settled?'yes':'no','',[['no','Chưa tất toán'],['yes','Đã tất toán']])+textarea('Ghi chú','note',r.note||'')}
+function calcMaturity(start,term,unit){if(!start||!Number.isFinite(Number(term)))return '';const d=new Date(start+'T00:00:00');if(unit==='day')d.setDate(d.getDate()+Number(term));else d.setMonth(d.getMonth()+Number(term));return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10)}
+
+function goldFields(r){return field('Dạng vàng','type',r.type||'Nhẫn 9999','',[['Nhẫn 9999','Nhẫn 9999'],['Miếng SJC','Miếng SJC'],['Miếng PNJ','Miếng PNJ'],['Khác','Khác']])+field('Đơn vị','unit',r.unit||'chỉ','',[['chỉ','Chỉ'],['lượng','Lượng'],['gram','Gram']])+field('Ngày mua','date',r.date||dateNow(),'date')+field('Số lượng mua','qty',r.qty??1,'number')+field('Giá mua mỗi đơn vị (₫)','buy',r.buy??0,'number')+field('Giá hiện tại mỗi đơn vị (₫)','current',r.current??0,'number')+field('Phí / chênh lệch mua (₫)','fee',r.fee??0,'number')+field('Số lượng đã bán','soldQty',r.soldQty??0,'number')+field('Ngày bán / nhận tiền','soldDate',r.soldDate||'','date')+field('Giá bán mỗi đơn vị (₫)','soldPrice',r.soldPrice??0,'number')+field('Phí bán (₫)','soldFee',r.soldFee??0,'number')+textarea('Ghi chú','note',r.note||'')}
+function marketFields(r){return field('Phân loại','kind',r.kind||'ETF','',[['ETF','ETF'],['Cổ phiếu','Cổ phiếu'],['Tiền mã hóa','Tiền mã hóa']])+field('Mã / Tên tài sản','symbol',r.symbol||'')+field('Ngày mua','date',r.date||dateNow(),'date')+field('Số lượng mua','qty',r.qty??0,'number')+field('Giá mua mỗi đơn vị (₫)','buy',r.buy??0,'number')+field('Giá hiện tại mỗi đơn vị (₫)','current',r.current??0,'number')+field('Phí giao dịch mua (₫)','fee',r.fee??0,'number')+field('Số lượng đã bán','soldQty',r.soldQty??0,'number')+field('Ngày bán / nhận tiền','soldDate',r.soldDate||'','date')+field('Giá bán mỗi đơn vị (₫)','soldPrice',r.soldPrice??0,'number')+field('Phí giao dịch bán (₫)','soldFee',r.soldFee??0,'number')+textarea('Ghi chú','note',r.note||'')}
+function customFields(r){return field('Loại đầu tư','type',r.type||data.customTypes[0]||'Khác','',data.customTypes.map(x=>[x,x]))+field('Tên khoản','name',r.name||'')+field('Ngày vào','date',r.date||dateNow(),'date')+field('Vốn đầu tư (₫)','capital',r.capital??0,'number')+field('Giá trị hiện tại (₫)','current',r.current??0,'number')+field('Tiền đã thu hồi / bán (₫)','recovered',r.recovered??0,'number')+textarea('Ghi chú','note',r.note||'')}
+const effectState={mode:'light',enabled:true};
+      var PARTICLE_MODES = {
+        light: 1, dark: 1, vibe: 1, ledger: 1,
+        fruit_apple: 1, fruit_orange: 1, fruit_lemon: 1, fruit_kiwi: 1, fruit_grape: 1, fruit_blueberry: 1,
+        season_spring: 1, season_summer: 1, season_autumn: 1, season_winter: 1, season_midautumn: 1, season_tet: 1
+      };
+
+      // Hiệu ứng rơi nền cho toàn bộ 16 chế độ
+      var vibeAnimId = 0;
+      var vibeParticles = [];
+      function drawLeaf(ctx, x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(x, y, size * 0.45, size * 0.22, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function drawModeParticle(ctx, mode, p) {
+        var s = p.size;
+        if (mode === 'light') {
+          if (p.variant % 2 === 0) {
+            ctx.strokeStyle = '#3b82f6'; ctx.fillStyle = 'rgba(59, 130, 246, 0.10)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#2563eb'; ctx.font = '600 ' + Math.round(s * 0.9) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#64748b'; ctx.beginPath();
+            ctx.moveTo(0, -s * 0.48); ctx.lineTo(s * 0.28, 0); ctx.lineTo(0, s * 0.48); ctx.lineTo(-s * 0.28, 0);
+            ctx.closePath(); ctx.fill();
+          }
+        } else if (mode === 'dark') {
+          if (p.variant % 3 === 0) {
+            ctx.strokeStyle = '#60a5fa'; ctx.fillStyle = 'rgba(96, 165, 250, 0.12)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#93c5fd'; ctx.font = '600 ' + Math.round(s * 0.88) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, s * 0.24, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (mode === 'ledger') {
+          ctx.strokeStyle = '#71717a'; ctx.lineWidth = 1.1;
+          if (p.variant % 2 === 0) {
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#52525b'; ctx.font = '600 ' + Math.round(s * 0.82) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.strokeRect(-s * 0.35, -s * 0.35, s * 0.7, s * 0.7);
+          }
+        } else if (mode === 'vibe') {
+          if (p.variant % 3 === 0) {
+            ctx.strokeStyle = '#fbbf24'; ctx.fillStyle = 'rgba(245, 158, 11, 0.22)'; ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde68a'; ctx.font = '600 ' + Math.round(s) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#34d399'; ctx.beginPath();
+            ctx.moveTo(0, -s * 0.6); ctx.lineTo(s * 0.3, 0); ctx.lineTo(0, s * 0.6); ctx.lineTo(-s * 0.3, 0);
+            ctx.closePath(); ctx.fill();
+          }
+        } else if (mode === 'fruit_apple') {
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(-s * 0.22, 0, s * 0.62, 0, Math.PI * 2); ctx.arc(s * 0.22, 0, s * 0.62, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(0, -s * 0.45); ctx.lineTo(s * 0.1, -s * 0.95); ctx.stroke();
+          drawLeaf(ctx, s * 0.35, -s * 0.72, s * 0.65, '#16a34a');
+        } else if (mode === 'fruit_orange') {
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(0, 0, s * 0.75, 0, Math.PI * 2); ctx.fill();
+          if (p.variant % 2 === 1) {
+            ctx.strokeStyle = '#fff7ed'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, s * 0.58, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            drawLeaf(ctx, s * 0.28, -s * 0.75, s * 0.65, '#16a34a');
+          }
+        } else if (mode === 'fruit_lemon') {
+          ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.88, s * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+          drawLeaf(ctx, s * 0.2, -s * 0.68, s * 0.6, '#16a34a');
+        } else if (mode === 'fruit_kiwi') {
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 0, s * 0.85, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dcfce7'; ctx.beginPath(); ctx.arc(0, 0, s * 0.28, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'fruit_grape') {
+          ctx.fillStyle = '#7c3aed';
+          var gp = [[-0.34, -0.35], [0, -0.35], [0.34, -0.35], [-0.18, 0], [0.18, 0], [0, 0.35]];
+          for (var g = 0; g < gp.length; g++) { ctx.beginPath(); ctx.arc(gp[g][0] * s, gp[g][1] * s, s * 0.26, 0, Math.PI * 2); ctx.fill(); }
+          drawLeaf(ctx, 0, -s * 0.7, s * 0.55, '#16a34a');
+        } else if (mode === 'fruit_blueberry') {
+          ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#93c5fd'; ctx.beginPath(); ctx.arc(-s * 0.2, -s * 0.2, s * 0.16, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_spring') {
+          ctx.fillStyle = p.variant % 2 === 0 ? '#f472b6' : '#f9a8d4';
+          for (var sp = 0; sp < 5; sp++) {
+            var a1 = (sp * Math.PI * 2) / 5;
+            ctx.beginPath(); ctx.ellipse(Math.cos(a1) * s * 0.45, Math.sin(a1) * s * 0.45, s * 0.36, s * 0.22, a1, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_summer') {
+          ctx.fillStyle = p.variant % 2 === 0 ? '#f59e0b' : '#0ea5e9';
+          ctx.beginPath(); ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_autumn') {
+          ctx.fillStyle = p.variant % 3 === 0 ? '#d97706' : (p.variant % 3 === 1 ? '#dc2626' : '#f59e0b');
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.85); ctx.lineTo(s * 0.35, -s * 0.2); ctx.lineTo(s * 0.85, -s * 0.15);
+          ctx.lineTo(s * 0.4, s * 0.25); ctx.lineTo(s * 0.5, s * 0.75); ctx.lineTo(0, s * 0.45);
+          ctx.lineTo(-s * 0.5, s * 0.75); ctx.lineTo(-s * 0.4, s * 0.25); ctx.lineTo(-s * 0.85, -s * 0.15);
+          ctx.lineTo(-s * 0.35, -s * 0.2); ctx.closePath(); ctx.fill();
+        } else if (mode === 'season_winter') {
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4;
+          for (var w = 0; w < 6; w++) {
+            var a2 = (w * Math.PI) / 3;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a2) * s * 0.85, Math.sin(a2) * s * 0.85); ctx.stroke();
+          }
+        } else if (mode === 'season_midautumn') {
+          if (p.variant % 2 === 0) {
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.76, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#facc15'; ctx.fillRect(-s * 0.3, -s * 0.82, s * 0.6, s * 0.14); ctx.fillRect(-s * 0.3, s * 0.68, s * 0.6, s * 0.14);
+          } else {
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, s * 0.62, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (mode === 'season_tet') {
+          if (p.variant % 3 === 0) {
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(-s * 0.5, -s * 0.72, s, s * 1.4);
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.3; ctx.strokeRect(-s * 0.5, -s * 0.72, s, s * 1.4);
+          } else {
+            ctx.fillStyle = p.variant % 2 === 0 ? '#facc15' : '#fb7185';
+            for (var tt = 0; tt < 5; tt++) {
+              var a3 = (tt * Math.PI * 2) / 5;
+              ctx.beginPath(); ctx.ellipse(Math.cos(a3) * s * 0.44, Math.sin(a3) * s * 0.44, s * 0.34, s * 0.22, a3, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      }
+      function syncVibeCanvas() {
+        var canvas = document.getElementById('vibe-canvas');
+        var active = Boolean(PARTICLE_MODES[effectState.mode]) && effectState.enabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!active) {
+          if (vibeAnimId) cancelAnimationFrame(vibeAnimId);
+          vibeAnimId = 0;
+          var ctxClear = canvas.getContext('2d');
+          if (ctxClear) ctxClear.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+          return;
+        }
+        canvas.style.display = 'block';
+        if (vibeAnimId) return;
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width = window.innerWidth;
+        var h = canvas.height = window.innerHeight;
+        vibeParticles = [];
+        var count = Math.min(24, Math.max(13, Math.floor(w / 78)));
+        for (var i = 0; i < count; i++) {
+          vibeParticles.push({
+            x: Math.random() * w, y: Math.random() * h,
+            size: 14 + Math.random() * 8,
+            sy: 0.58 + Math.random() * 0.52, sx: (Math.random() - 0.5) * 0.10,
+            rot: Math.random() * Math.PI * 2, rSpeed: (Math.random() - 0.5) * 0.012,
+            sway: Math.random() * Math.PI * 2,
+            op: effectState.mode === 'ledger' ? 0.38 + Math.random() * 0.12 : 0.48 + Math.random() * 0.16,
+            variant: i
+          });
+        }
+        function loop() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+          for (var j = 0; j < vibeParticles.length; j++) {
+            var p = vibeParticles[j];
+            p.sway += 0.018;
+            p.y += p.sy; p.x += p.sx + Math.sin(p.sway) * 0.2; p.rot += p.rSpeed;
+            if (p.y - p.size * 2 > h) { p.y = -p.size * 2; p.x = Math.random() * w; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.op;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.34)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 3;
+            drawModeParticle(ctx, effectState.mode, p);
+            ctx.restore();
+          }
+          vibeAnimId = requestAnimationFrame(loop);
+        }
+        vibeAnimId = requestAnimationFrame(loop);
+      }
+
+
+      window.addEventListener('resize', function(){ if (effectState.enabled) { if (vibeAnimId) { cancelAnimationFrame(vibeAnimId); vibeAnimId=0; } syncVibeCanvas(); } });
+
+function updateParticles(){effectState.mode=$('#mode').value;syncVibeCanvas()}
+function exportData(){const blob=new Blob([JSON.stringify({...data,schema:'loki-investing',version:1,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Loki_Investing_${dateNow()}.json`;a.click();URL.revokeObjectURL(url);toast('Đã xuất tệp sao lưu JSON.')}
+function importData(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object'||!Array.isArray(x.savings)||!Array.isArray(x.gold)||!Array.isArray(x.market))throw Error('Cấu trúc không hợp lệ');if(!confirm('Nhập dữ liệu sẽ thay thế dữ liệu hiện tại. Bạn đã sao lưu dữ liệu cũ chưa?'))return;data=normalize(x);save();render();toast('Đã khôi phục dữ liệu từ tệp JSON.')}catch(e){toast('Không thể nhập: tệp JSON không đúng cấu trúc Loki_Investing.')}};r.readAsText(file)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b){page=b.dataset.page;render()}});
+$('#mode').addEventListener('change',()=>{savePrefs();render()});
+
+$('#btn-toggle-vibe-fx').onclick=()=>{effectState.enabled=!effectState.enabled;savePrefs();render()};
+function savePrefs(){localStorage.setItem(PREF,JSON.stringify({mode:$('#mode').value,effects:effectState.enabled}))}
+$('#exportBtn').onclick=exportData;$('#importBtn').onclick=()=>$('#importFile').click();
+$('#clearDataBtn').onclick=()=>{if(confirm('Xóa toàn bộ dữ liệu đang lưu trên thiết bị? Hãy xuất tệp sao lưu trước nếu cần giữ lại.')){data={schema:'loki-investing',version:1,cash:0,cashLogs:[],savings:[],gold:[],market:[],customTypes:[],custom:[]};save();render();toast('Đã xóa dữ liệu.');}};
+$('#reloadSampleBtn').onclick=()=>{if(confirm('Nạp lại dữ liệu mẫu sẽ thay thế toàn bộ dữ liệu hiện tại. Bạn có muốn tiếp tục?')){data=sampleData();save();render();toast('Đã nạp lại dữ liệu mẫu.');}};$('#importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+const pref=(()=>{try{return JSON.parse(localStorage.getItem(PREF)||'{}')}catch(e){return {}}})();$('#mode').value=pref.mode||'light';document.body.dataset.mode=$('#mode').value;effectState.enabled=pref.effects!==false;
+render();if(!localStorage.getItem(KEY))save();
+</script>
+
+</body>
+</html>
